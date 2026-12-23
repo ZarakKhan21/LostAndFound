@@ -9,6 +9,8 @@ This package is **frontend only**: React + TypeScript + Vite + Tailwind CSS. The
 | Figma design | https://www.figma.com/design/fXzoI3FmG0a54nIIJxCgY4 |
 | Desktop prototype | https://www.figma.com/proto/fXzoI3FmG0a54nIIJxCgY4?node-id=12-352&starting-point-node-id=12-352 |
 | Mobile prototype | https://www.figma.com/proto/fXzoI3FmG0a54nIIJxCgY4?node-id=27-352&starting-point-node-id=27-352 |
+| HCI report | [docs/HCI-Report.docx](docs/HCI-Report.docx) |
+| Demo video (Urdu) | [docs/Demo-Video-Urdu.mp4](docs/Demo-Video-Urdu.mp4) |
 
 ## Run it
 
@@ -71,7 +73,8 @@ To connect a real API later, replace `mockRequest()` in `src/lib/api.ts` with `f
 ## Project structure
 
 ```
-├── index.html
+├── docs/                      HCI report and demo video
+├── e2e/                       Playwright end-to-end tests + fixtures
 ├── public/
 │   ├── favicon.svg
 │   └── demo/                 sample item photos (clear + 3 frost strengths)
@@ -89,8 +92,15 @@ To connect a real API later, replace `mockRequest()` in `src/lib/api.ts` with `f
 │   ├── mock/                  in-browser demo backend: db.ts (seed + storage), server.ts (routes & rules),
 │   │                          image.ts (canvas frosting), reference.ts (categories, campus zones, trust rules)
 │   └── test/                  unit tests
-└── e2e/                       Playwright tests + fixtures
+├── index.html                 app entry page
+├── package.json               scripts and dependencies
+├── vite.config.ts             build + unit-test config
+├── playwright.config.ts       end-to-end test config
+├── tsconfig.json              TypeScript config
+└── eslint.config.js           lint rules (incl. accessibility)
 ```
+
+The config files stay in the root folder because Vite, TypeScript, ESLint and Playwright look for them there.
 
 ## Design tokens
 
